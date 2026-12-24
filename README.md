@@ -2,9 +2,9 @@
 
 # 🌊 Submarine Pack (v1.0.0)
 
-**Framework:** BepInEx 5.4.x (x64) · **Game:** Nuclear Option
+**Author:** NONZE · **Framework:** BepInEx 5.4.x (x64) · **Game:** Nuclear Option
 
-**Submarine Pack** brings full underwater naval warfare to **Nuclear Option** — **5 playable nuclear-powered submarines**, torpedoes, cruise missiles, supersonic anti-ship missiles, cold-launched strategic MIRV missiles, the autonomous **2M39 Poseidon** nuclear torpedo, anti-submarine weapons for aircraft and surface ships, realistic stealth/sonar balance, hull breach & flooding damage, countermeasures, and faction-controlled AI submarines.
+**Submarine Pack** brings full underwater naval warfare to **Nuclear Option** — **5 playable nuclear-powered submarines**, torpedoes, cruise missiles, supersonic anti-ship missiles, cold-launched strategic MIRV missiles, the autonomous **2M39 Poseidon** nuclear torpedo, anti-submarine warfare (ASW) ordnance for aircraft and surface ships, realistic stealth/sonar balance, hull breach & flooding damage, countermeasures, and faction-controlled AI submarines.
 
 ---
 
@@ -89,7 +89,7 @@ Submarines are quiet, not invincible:
 
 ## 📄 Full Documentation
 
-A complete Russian PDF manual covering controls, submarine specs, weapons catalog, stealth/sonar mechanics, and AI behavior is included in [`docs/Submarine_pack_v1.0.0_Documentation.pdf`](docs/Submarine_pack_v1.0.0_Documentation.pdf).
+A complete **English PDF manual** covering controls, submarine specifications, full weapons catalog, stealth/sonar mechanics, and AI behavior is included in [`docs/Submarine_pack_v1.0.0_Documentation.pdf`](docs/Submarine_pack_v1.0.0_Documentation.pdf).
 
 ---
 
@@ -102,4 +102,4 @@ A complete Russian PDF manual covering controls, submarine specs, weapons catalo
 
 ---
 
-💬 **Feedback, bug reports, and suggestions are welcome!**
+**Created by NONZE** · 💬 **Feedback, bug reports, and suggestions are welcome!**
