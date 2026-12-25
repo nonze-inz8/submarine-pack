@@ -15,11 +15,11 @@ public sealed class Fleet {
   this.options=options.Split(' ');this.underwater=underwater.Split(' ');primary=cells==0?this.underwater[0]:this.options[0];
  }
  public static readonly Fleet[] All={
- new Fleet("Borei","PROJECT 955  /  BOREI","B955",170,13.5f,24000,7.66f,15,29,2.3f,50,32,16,2,8,"18DDF4","Bulava Sineva Orion_U Ladoga_U Kalibr Kalibr_NK Oniks Zircon","Fizik Wake Shkval RE1"),
- new Fleet("Ohio","SSBN-726  /  OHIO MK II","OHIO",170.688f,12.8f,19000,8.12f,15,25,1.95f,45,30,24,3,4,"F8B83F","Trident_D5 M51 Orion_U Ladoga_U Tomahawk Harpoon ASROC","Mk48 Mk54 Spearfish Seehecht"),
- new Fleet("Akula","PROJECT 941  /  AKULA","A941",172.8f,23.3f,48000,7.59f,14,26,1.62f,55,46,20,2,6,"FF6547","Sturgeon Bulava Sineva Orion_U Ladoga_U Kalibr Oniks","Fizik Wake Shkval RE1"),
- new Fleet("Columbia","SSBN-826  /  COLUMBIA","C826",170.688f,13.1f,20800,8.58f,16,25,2.52f,50,28,16,2,4,"39B5FF","Trident_LE Trident_D5 M51 Orion_U Ladoga_U Tomahawk Harpoon ASROC","Mk48 Mk54 Spearfish Seehecht"),
- new Fleet("Belgorod","PROJECT 09852  /  BELGOROD","K329",184,18.2f,30000,6.25f,13,31,1.8f,100,39,0,0,6,"32F1C8","","Poseidon Fizik Shkval Wake")};
+ new Fleet("Borei","PROJECT 955  /  BOREI","B955",170,13.5f,24000,7.66f,15,29,2.3f,50,32,16,2,8,"18DDF4","Bulava Bulava_U Sineva Bark Compact Orion_U Ladoga_U Kalibr Kalibr_NK Oniks Zircon Zircon_M Burevestnik","Fizik Fizik_3 Kit Wake Shkval Shkval_2 Calibr_PL RE1 Zapad"),
+ new Fleet("Ohio","SSBN-726  /  OHIO MK II","OHIO",170.688f,12.8f,19000,8.12f,15,25,1.95f,45,30,24,3,4,"F8B83F","Trident_D5 Trident_III M51 Compact Orion_U Ladoga_U Tomahawk Tomahawk_V LRASM_SL Harpoon ASROC","Mk48 Mk48_8 Mk54 Spearfish Seehecht Sea_Lance Captor_SL"),
+ new Fleet("Akula","PROJECT 941  /  AKULA","A941",172.8f,23.3f,48000,7.59f,14,26,1.62f,55,46,20,2,6,"FF6547","Sturgeon Bulava Bulava_U Sineva Bark Compact Orion_U Ladoga_U Kalibr Oniks Zircon_M Burevestnik","Fizik Fizik_3 Kit Wake Shkval Shkval_2 Calibr_PL RE1 Zapad"),
+ new Fleet("Columbia","SSBN-826  /  COLUMBIA","C826",170.688f,13.1f,20800,8.58f,16,25,2.52f,50,28,16,2,4,"39B5FF","Trident_LE Trident_D5 Trident_III M51 Compact Orion_U Ladoga_U Tomahawk Tomahawk_V LRASM_SL Harpoon ASROC","Mk48 Mk48_8 Mk54 Spearfish Seehecht Sea_Lance Captor_SL"),
+ new Fleet("Belgorod","PROJECT 09852  /  BELGOROD","K329",184,18.2f,30000,6.25f,13,31,1.8f,100,39,0,0,6,"32F1C8","","Poseidon Fizik Fizik_3 Kit Shkval Shkval_2 Calibr_PL Zapad Wake")};
  public static Fleet Get(int i)=>All[Mathf.Clamp(i,0,4)];
  public static bool Is(UnitDefinition d){if(!d)return false;foreach(var f in All)if(f.key==d.jsonKey)return true;return false;}
  public static Pack Read(string id){

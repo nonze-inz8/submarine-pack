@@ -48,6 +48,8 @@ public static partial class Weapons
 		public bool nuclear;
 
 		public float turnMul;
+
+		public float cost;
 	}
 
 	private static Spec GetSpec(string id)
@@ -55,45 +57,61 @@ public static partial class Weapons
 		return id switch
 		{
 			// 6 Strategic SLBMs (Mach 6.8 - 7.6 reentry, multi-stage boost, nuclear warheads)
-			"Bulava" => new Spec { kind = RoundKind.SLBM, cruiseSpeed = 2320f, cruiseAlt = 22000f, maxRange = 260000f, accel = 135f, gLimit = 30f, yield = 380000f, pierce = 800f, nuclear = true },
-			"Trident_D5" => new Spec { kind = RoundKind.SLBM, cruiseSpeed = 2480f, cruiseAlt = 25000f, maxRange = 280000f, accel = 145f, gLimit = 30f, yield = 475000f, pierce = 850f, nuclear = true },
-			"Sturgeon" => new Spec { kind = RoundKind.SLBM, cruiseSpeed = 2240f, cruiseAlt = 23000f, maxRange = 260000f, accel = 125f, gLimit = 28f, yield = 550000f, pierce = 900f, nuclear = true },
-			"Trident_LE" => new Spec { kind = RoundKind.SLBM, cruiseSpeed = 2500f, cruiseAlt = 25000f, maxRange = 290000f, accel = 148f, gLimit = 32f, yield = 460000f, pierce = 850f, nuclear = true },
-			"Sineva" => new Spec { kind = RoundKind.SLBM, cruiseSpeed = 2280f, cruiseAlt = 23500f, maxRange = 270000f, accel = 130f, gLimit = 28f, yield = 420000f, pierce = 800f, nuclear = true },
-			"M51" => new Spec { kind = RoundKind.SLBM, cruiseSpeed = 2420f, cruiseAlt = 24000f, maxRange = 275000f, accel = 142f, gLimit = 30f, yield = 410000f, pierce = 820f, nuclear = true },
-			"Orion_U" => new Spec { kind = RoundKind.SLBM, cruiseSpeed = 2440f, cruiseAlt = 24000f, maxRange = 280000f, accel = 140f, gLimit = 30f, yield = 450000f, pierce = 840f, nuclear = true },
-			"Orion_S" => new Spec { kind = RoundKind.SLBM, cruiseSpeed = 2440f, cruiseAlt = 24000f, maxRange = 280000f, accel = 140f, gLimit = 30f, yield = 450000f, pierce = 840f, nuclear = true },
-			"Ladoga_U" => new Spec { kind = RoundKind.SLBM, cruiseSpeed = 2260f, cruiseAlt = 19500f, maxRange = 240000f, accel = 132f, gLimit = 28f, yield = 2400f, pierce = 750f, nuclear = false },
-			"Ladoga_S" => new Spec { kind = RoundKind.SLBM, cruiseSpeed = 2260f, cruiseAlt = 19500f, maxRange = 240000f, accel = 132f, gLimit = 28f, yield = 2400f, pierce = 750f, nuclear = false },
+			"Bulava" => new Spec { kind = RoundKind.SLBM, cruiseSpeed = 2320f, cruiseAlt = 22000f, maxRange = 260000f, accel = 135f, gLimit = 30f, yield = 380000f, pierce = 800f, nuclear = true, cost = 7.5f },
+			"Trident_D5" => new Spec { kind = RoundKind.SLBM, cruiseSpeed = 2480f, cruiseAlt = 25000f, maxRange = 280000f, accel = 145f, gLimit = 30f, yield = 475000f, pierce = 850f, nuclear = true, cost = 8.8f },
+			"Sturgeon" => new Spec { kind = RoundKind.SLBM, cruiseSpeed = 2240f, cruiseAlt = 23000f, maxRange = 260000f, accel = 125f, gLimit = 28f, yield = 550000f, pierce = 900f, nuclear = true, cost = 10.2f },
+			"Trident_LE" => new Spec { kind = RoundKind.SLBM, cruiseSpeed = 2500f, cruiseAlt = 25000f, maxRange = 290000f, accel = 148f, gLimit = 32f, yield = 460000f, pierce = 850f, nuclear = true, cost = 9.4f },
+			"Sineva" => new Spec { kind = RoundKind.SLBM, cruiseSpeed = 2280f, cruiseAlt = 23500f, maxRange = 270000f, accel = 130f, gLimit = 28f, yield = 420000f, pierce = 800f, nuclear = true, cost = 7.8f },
+			"M51" => new Spec { kind = RoundKind.SLBM, cruiseSpeed = 2420f, cruiseAlt = 24000f, maxRange = 275000f, accel = 142f, gLimit = 30f, yield = 410000f, pierce = 820f, nuclear = true, cost = 8.5f },
+			"Orion_U" => new Spec { kind = RoundKind.SLBM, cruiseSpeed = 2440f, cruiseAlt = 24000f, maxRange = 280000f, accel = 140f, gLimit = 30f, yield = 450000f, pierce = 840f, nuclear = true, cost = 9.2f },
+			"Orion_S" => new Spec { kind = RoundKind.SLBM, cruiseSpeed = 2440f, cruiseAlt = 24000f, maxRange = 280000f, accel = 140f, gLimit = 30f, yield = 450000f, pierce = 840f, nuclear = true, cost = 9.2f },
+			"Ladoga_U" => new Spec { kind = RoundKind.SLBM, cruiseSpeed = 2260f, cruiseAlt = 19500f, maxRange = 240000f, accel = 132f, gLimit = 28f, yield = 2400f, pierce = 750f, nuclear = false, cost = 1.35f },
+			"Ladoga_S" => new Spec { kind = RoundKind.SLBM, cruiseSpeed = 2260f, cruiseAlt = 19500f, maxRange = 240000f, accel = 132f, gLimit = 28f, yield = 2400f, pierce = 750f, nuclear = false, cost = 1.35f },
+			"Bulava_U" => new Spec { kind = RoundKind.SLBM, cruiseSpeed = 2460f, cruiseAlt = 24500f, maxRange = 280000f, accel = 145f, gLimit = 32f, yield = 440000f, pierce = 860f, nuclear = true, cost = 9.0f },
+			"Trident_III" => new Spec { kind = RoundKind.SLBM, cruiseSpeed = 2620f, cruiseAlt = 26000f, maxRange = 300000f, accel = 152f, gLimit = 34f, yield = 520000f, pierce = 900f, nuclear = true, cost = 10.8f },
+			"Bark" => new Spec { kind = RoundKind.SLBM, cruiseSpeed = 2360f, cruiseAlt = 24000f, maxRange = 275000f, accel = 138f, gLimit = 28f, yield = 600000f, pierce = 920f, nuclear = true, cost = 11.5f },
+			"Compact" => new Spec { kind = RoundKind.SLBM, cruiseSpeed = 2180f, cruiseAlt = 18500f, maxRange = 210000f, accel = 140f, gLimit = 32f, yield = 2200f, pierce = 720f, nuclear = false, cost = 0.95f },
 
 			// Subsonic Terrain-Hugging / Sea-Skimming Cruise Missiles (Mach 0.71 - 0.76)
-			"Tomahawk" => new Spec { kind = RoundKind.SubsonicCruise, cruiseSpeed = 246f, cruiseAlt = 62f, seaAlt = 20f, maxRange = 220000f, accel = 58f, gLimit = 24f, yield = 860f, pierce = 280f },
-			"Kalibr" => new Spec { kind = RoundKind.SubsonicCruise, cruiseSpeed = 258f, cruiseAlt = 58f, seaAlt = 18f, maxRange = 240000f, accel = 62f, gLimit = 24f, yield = 920f, pierce = 310f },
-			"Harpoon" => new Spec { kind = RoundKind.SubsonicCruise, cruiseSpeed = 240f, cruiseAlt = 55f, seaAlt = 12f, maxRange = 140000f, accel = 68f, gLimit = 24f, yield = 620f, pierce = 260f },
+			"Tomahawk" => new Spec { kind = RoundKind.SubsonicCruise, cruiseSpeed = 246f, cruiseAlt = 62f, seaAlt = 20f, maxRange = 220000f, accel = 58f, gLimit = 24f, yield = 860f, pierce = 280f, cost = 0.36f },
+			"Tomahawk_V" => new Spec { kind = RoundKind.SubsonicCruise, cruiseSpeed = 260f, cruiseAlt = 56f, seaAlt = 14f, maxRange = 260000f, accel = 68f, gLimit = 28f, yield = 980f, pierce = 360f, cost = 0.48f },
+			"Burevestnik" => new Spec { kind = RoundKind.SubsonicCruise, cruiseSpeed = 275f, cruiseAlt = 68f, seaAlt = 22f, maxRange = 500000f, accel = 64f, gLimit = 26f, yield = 250000f, pierce = 600f, nuclear = true, cost = 6.5f },
+			"LRASM_SL" => new Spec { kind = RoundKind.SubsonicCruise, cruiseSpeed = 270f, cruiseAlt = 48f, seaAlt = 11f, maxRange = 220000f, accel = 72f, gLimit = 30f, yield = 900f, pierce = 420f, cost = 0.78f },
+			"Kalibr" => new Spec { kind = RoundKind.SubsonicCruise, cruiseSpeed = 258f, cruiseAlt = 58f, seaAlt = 18f, maxRange = 240000f, accel = 62f, gLimit = 24f, yield = 920f, pierce = 310f, cost = 0.34f },
+			"Harpoon" => new Spec { kind = RoundKind.SubsonicCruise, cruiseSpeed = 240f, cruiseAlt = 55f, seaAlt = 12f, maxRange = 140000f, accel = 68f, gLimit = 24f, yield = 620f, pierce = 260f, cost = 0.24f },
 
-			// 3M54 Kalibr-NK: Mach 0.77 sea-skimming cruise -> detaches Airframe on final 28% (1.8-9 km) -> Mach 2.85 (965 m/s) terminal dart sprint!
-			"Kalibr_NK" => new Spec { kind = RoundKind.SprintingCruise, cruiseSpeed = 262f, sprintSpeed = 965f, cruiseAlt = 70f, seaAlt = 19f, maxRange = 200000f, accel = 250f, gLimit = 55f, yield = 780f, pierce = 410f },
+			// 3M54 Kalibr-NK / 3M54K Kalibr-PL: Mach 0.77 sea-skimming cruise -> detaches Airframe on final 28% (1.8-9 km) -> Mach 2.85 (965 m/s) terminal dart sprint!
+			"Kalibr_NK" => new Spec { kind = RoundKind.SprintingCruise, cruiseSpeed = 262f, sprintSpeed = 965f, cruiseAlt = 70f, seaAlt = 19f, maxRange = 200000f, accel = 250f, gLimit = 55f, yield = 780f, pierce = 410f, cost = 0.52f },
+			"Calibr_PL" => new Spec { kind = RoundKind.SprintingCruise, cruiseSpeed = 265f, sprintSpeed = 990f, cruiseAlt = 66f, seaAlt = 16f, maxRange = 210000f, accel = 265f, gLimit = 58f, yield = 840f, pierce = 440f, cost = 0.58f },
 
 			// P-800 Oniks: Mach 2.3-2.4 (780-820 m/s) smooth supersonic sea-skimming / terrain-contouring ramjet
-			"Oniks" => new Spec { kind = RoundKind.SupersonicAShM, cruiseSpeed = 820f, sprintSpeed = 780f, cruiseAlt = 65f, seaAlt = 18f, maxRange = 190000f, accel = 185f, gLimit = 52f, yield = 980f, pierce = 480f },
+			"Oniks" => new Spec { kind = RoundKind.SupersonicAShM, cruiseSpeed = 820f, sprintSpeed = 780f, cruiseAlt = 65f, seaAlt = 18f, maxRange = 190000f, accel = 185f, gLimit = 52f, yield = 980f, pierce = 480f, cost = 0.68f },
 
-			// 3M22 Zircon: Solid booster to Mach 2 -> Scramjet climb to 1.8-8.2 km -> Mach 8.0 (2,580 m/s) stratocruise -> dense-air terminal dive!
-			"Zircon" => new Spec { kind = RoundKind.Hypersonic, cruiseSpeed = 2580f, sprintSpeed = 1850f, cruiseAlt = 8200f, seaAlt = 25f, maxRange = 250000f, accel = 430f, gLimit = 95f, yield = 1450f, pierce = 720f },
+			// 3M22 Zircon / Zircon-M: Solid booster to Mach 2 -> Scramjet climb -> Mach 8.0-8.8 stratocruise -> dense-air terminal dive!
+			"Zircon" => new Spec { kind = RoundKind.Hypersonic, cruiseSpeed = 2580f, sprintSpeed = 1850f, cruiseAlt = 8200f, seaAlt = 25f, maxRange = 250000f, accel = 430f, gLimit = 95f, yield = 1450f, pierce = 720f, cost = 1.45f },
+			"Zircon_M" => new Spec { kind = RoundKind.Hypersonic, cruiseSpeed = 2850f, sprintSpeed = 2050f, cruiseAlt = 8800f, seaAlt = 22f, maxRange = 290000f, accel = 460f, gLimit = 100f, yield = 1650f, pierce = 820f, cost = 1.85f },
 
-			// Rocket-Assisted Anti-Submarine Torpedoes (91RE1 tube-launched & RUM-139 VL-ASROC VLS-launched)
-			"RE1" => new Spec { kind = RoundKind.RocketTorpedo, cruiseSpeed = 485f, sprintSpeed = 24.7f, cruiseAlt = 1600f, maxRange = 50000f, accel = 155f, gLimit = 20f, yield = 420f, pierce = 180f, turnMul = 1.35f },
-			"ASROC" => new Spec { kind = RoundKind.RocketTorpedo, cruiseSpeed = 460f, sprintSpeed = 22.6f, cruiseAlt = 1400f, maxRange = 32000f, accel = 150f, gLimit = 20f, yield = 380f, pierce = 170f, turnMul = 1.45f },
+			// Rocket-Assisted Anti-Submarine Torpedoes (91RE1, Sea Lance, Zapad tube-launched & RUM-139 VL-ASROC VLS-launched)
+			"RE1" => new Spec { kind = RoundKind.RocketTorpedo, cruiseSpeed = 485f, sprintSpeed = 24.7f, cruiseAlt = 1600f, maxRange = 50000f, accel = 155f, gLimit = 20f, yield = 420f, pierce = 180f, turnMul = 1.35f, cost = 0.34f },
+			"Sea_Lance" => new Spec { kind = RoundKind.RocketTorpedo, cruiseSpeed = 520f, sprintSpeed = 26.5f, cruiseAlt = 1800f, maxRange = 60000f, accel = 165f, gLimit = 22f, yield = 480f, pierce = 200f, turnMul = 1.45f, cost = 0.42f },
+			"Zapad" => new Spec { kind = RoundKind.RocketTorpedo, cruiseSpeed = 460f, sprintSpeed = 25.0f, cruiseAlt = 1350f, maxRange = 42000f, accel = 155f, gLimit = 22f, yield = 440f, pierce = 190f, turnMul = 1.40f, cost = 0.28f },
+			"ASROC" => new Spec { kind = RoundKind.RocketTorpedo, cruiseSpeed = 460f, sprintSpeed = 22.6f, cruiseAlt = 1400f, maxRange = 32000f, accel = 150f, gLimit = 20f, yield = 380f, pierce = 170f, turnMul = 1.45f, cost = 0.26f },
 
-			// 8 Underwater Torpedoes (exact real knots converted to m/s)
-			"Mk48" => new Spec { kind = RoundKind.TorpedoOnly, cruiseSpeed = 28.3f, sprintSpeed = 32.4f, seaAlt = 7f, maxRange = 38000f, yield = 680f, turnMul = 1.05f },
-			"Fizik" => new Spec { kind = RoundKind.TorpedoOnly, cruiseSpeed = 25.7f, sprintSpeed = 33.4f, seaAlt = 7f, maxRange = 40000f, yield = 700f, turnMul = 1.05f },
-			"Wake" => new Spec { kind = RoundKind.TorpedoOnly, cruiseSpeed = 23.2f, sprintSpeed = 0f, seaAlt = 4.5f, maxRange = 24000f, yield = 780f, turnMul = 0.92f },
-			"Spearfish" => new Spec { kind = RoundKind.TorpedoOnly, cruiseSpeed = 28.3f, sprintSpeed = 41.2f, seaAlt = 6.5f, maxRange = 35000f, yield = 700f, turnMul = 1.12f },
-			"Seehecht" => new Spec { kind = RoundKind.TorpedoOnly, cruiseSpeed = 25.7f, sprintSpeed = 0f, seaAlt = 6f, maxRange = 38000f, yield = 640f, turnMul = 1.25f },
-			"Mk54" => new Spec { kind = RoundKind.TorpedoOnly, cruiseSpeed = 21.6f, sprintSpeed = 0f, seaAlt = 5.5f, maxRange = 15000f, yield = 380f, turnMul = 1.45f },
-			"Poseidon" => new Spec { kind = RoundKind.TorpedoOnly, cruiseSpeed = 51.4f, sprintSpeed = 0f, seaAlt = 16f, maxRange = 120000f, yield = 1200000f, nuclear = true, turnMul = 0.72f },
-			"Shkval" => new Spec { kind = RoundKind.TorpedoOnly, cruiseSpeed = 103.0f, sprintSpeed = 0f, seaAlt = 5f, maxRange = 15000f, yield = 560f, turnMul = 0.58f },
-			_ => new Spec { kind = RoundKind.SubsonicCruise, cruiseSpeed = 250f, cruiseAlt = 30f, seaAlt = 18f, maxRange = 120000f, accel = 60f, gLimit = 15f, yield = 600f }
+			// Underwater Torpedoes (exact real knots converted to m/s)
+			"Mk48" => new Spec { kind = RoundKind.TorpedoOnly, cruiseSpeed = 28.3f, sprintSpeed = 32.4f, seaAlt = 7f, maxRange = 38000f, yield = 680f, turnMul = 1.05f, cost = 0.19f },
+			"Mk48_8" => new Spec { kind = RoundKind.TorpedoOnly, cruiseSpeed = 29.5f, sprintSpeed = 34.5f, seaAlt = 7f, maxRange = 42000f, yield = 740f, turnMul = 1.15f, cost = 0.26f },
+			"Fizik" => new Spec { kind = RoundKind.TorpedoOnly, cruiseSpeed = 25.7f, sprintSpeed = 33.4f, seaAlt = 7f, maxRange = 40000f, yield = 700f, turnMul = 1.05f, cost = 0.21f },
+			"Fizik_3" => new Spec { kind = RoundKind.TorpedoOnly, cruiseSpeed = 27.5f, sprintSpeed = 35.5f, seaAlt = 7f, maxRange = 45000f, yield = 760f, turnMul = 1.15f, cost = 0.27f },
+			"Kit" => new Spec { kind = RoundKind.TorpedoOnly, cruiseSpeed = 26.5f, sprintSpeed = 30.0f, seaAlt = 6.5f, maxRange = 50000f, yield = 1150f, turnMul = 0.88f, cost = 0.31f },
+			"Wake" => new Spec { kind = RoundKind.TorpedoOnly, cruiseSpeed = 23.2f, sprintSpeed = 0f, seaAlt = 4.5f, maxRange = 24000f, yield = 780f, turnMul = 0.92f, cost = 0.11f },
+			"Spearfish" => new Spec { kind = RoundKind.TorpedoOnly, cruiseSpeed = 28.3f, sprintSpeed = 41.2f, seaAlt = 6.5f, maxRange = 35000f, yield = 700f, turnMul = 1.12f, cost = 0.24f },
+			"Seehecht" => new Spec { kind = RoundKind.TorpedoOnly, cruiseSpeed = 25.7f, sprintSpeed = 0f, seaAlt = 6f, maxRange = 38000f, yield = 640f, turnMul = 1.25f, cost = 0.16f },
+			"Mk54" => new Spec { kind = RoundKind.TorpedoOnly, cruiseSpeed = 21.6f, sprintSpeed = 0f, seaAlt = 5.5f, maxRange = 15000f, yield = 380f, turnMul = 1.45f, cost = 0.085f },
+			"Captor_SL" => new Spec { kind = RoundKind.TorpedoOnly, cruiseSpeed = 16.0f, sprintSpeed = 31.0f, seaAlt = 12f, maxRange = 45000f, yield = 520f, turnMul = 1.40f, cost = 0.14f },
+			"Poseidon" => new Spec { kind = RoundKind.TorpedoOnly, cruiseSpeed = 51.4f, sprintSpeed = 0f, seaAlt = 16f, maxRange = 120000f, yield = 1200000f, nuclear = true, turnMul = 0.72f, cost = 14.0f },
+			"Shkval" => new Spec { kind = RoundKind.TorpedoOnly, cruiseSpeed = 103.0f, sprintSpeed = 0f, seaAlt = 5f, maxRange = 15000f, yield = 560f, turnMul = 0.58f, cost = 0.25f },
+			"Shkval_2" => new Spec { kind = RoundKind.TorpedoOnly, cruiseSpeed = 115.0f, sprintSpeed = 0f, seaAlt = 5f, maxRange = 18000f, yield = 620f, turnMul = 0.72f, cost = 0.34f },
+			_ => new Spec { kind = RoundKind.SubsonicCruise, cruiseSpeed = 250f, cruiseAlt = 30f, seaAlt = 18f, maxRange = 120000f, accel = 60f, gLimit = 15f, yield = 600f, cost = 0.25f }
 		};
 	}
 
@@ -147,6 +165,15 @@ public static partial class Weapons
 		{
 			Plugin.WarnOnce("marine pack load: " + ex.Message);
 		}
+		Pack expPack = null;
+		try
+		{
+			expPack = Fleet.Read("Expansion");
+		}
+		catch (Exception ex)
+		{
+			Plugin.WarnOnce("expansion pack load: " + ex.Message);
+		}
 		List<WeaponInfo> donors = (from w in Resources.FindObjectsOfTypeAll<WeaponInfo>()
 			where w && w.weaponPrefab && w.weaponPrefab.GetComponent<Missile>() && w.weaponPrefab.GetComponent<MissileSeeker>() && w.weaponPrefab.GetComponent<Missile>().definition
 			orderby w.name
@@ -172,8 +199,8 @@ public static partial class Weapons
 		{
 			var (id, label, L) = models[i];
 			Spec spec = GetSpec(id);
-			bool tube = i >= 16 && id != "ASROC";
-			WeaponInfo donor = ((spec.kind == RoundKind.SLBM) ? ballistic : ((tube || id == "Kalibr_NK" || id == "Harpoon" || id == "Oniks" || id == "Zircon") ? asm : cruise));
+			bool tube = spec.kind == RoundKind.TorpedoOnly || id == "RE1" || id == "Calibr_PL" || id == "Sea_Lance" || id == "Zapad" || id == "Captor_SL";
+			WeaponInfo donor = ((spec.kind == RoundKind.SLBM) ? ballistic : ((tube || id == "Kalibr_NK" || id == "Calibr_PL" || id == "Harpoon" || id == "Oniks" || id == "Zircon" || id == "Zircon_M" || id == "LRASM_SL") ? asm : cruise));
 			GameObject go = Object.Instantiate(donor.weaponPrefab, holder, worldPositionStays: false);
 			go.name = "LV_" + id;
 			HideRenderers(go);
@@ -193,7 +220,7 @@ public static partial class Weapons
 			bool gateNuclear = spec.nuclear && id != "Poseidon";
 			w.nuclear = gateNuclear;
 			w.strategic = gateNuclear;
-			w.costPerRound = (spec.kind == RoundKind.SLBM) ? (spec.nuclear ? 3.5f : 0.35f) : (spec.nuclear ? 2.5f : (tube ? 0.09f : 0.25f));
+			w.costPerRound = spec.cost > 0f ? spec.cost : 0.25f;
 			w.overHorizon = true;
 			TargetRequirements req = w.targetRequirements;
 			req.lineOfSight = false;
@@ -222,6 +249,10 @@ public static partial class Weapons
 			R.Set(m, "impactFuse", true);
 			R.Set(m, "supersonicDrag", 0f);
 			R.Set(m, "maxPitchSpeed", Mathf.Max(340f, spec.cruiseSpeed * 0.85f));
+			// Disable stock proxyFuse and MissileSeeker so radar-emitting/jamming targets NEVER cause premature mid-air bursts!
+			try { object pf = R.Get<object>(m, "proxyFuse"); if (pf != null) R.Set(pf, "enabled", false); } catch { }
+			foreach (MissileSeeker sk in go.GetComponentsInChildren<MissileSeeker>(true)) sk.enabled = false;
+			if (!spec.nuclear) w.airburstHeight = 0f;
 
 			UnitDefinition def = Object.Instantiate(m.definition);
 			def.name = (def.jsonKey = go.name);
@@ -249,7 +280,8 @@ public static partial class Weapons
 			visual.SetParent(go.transform, worldPositionStays: false);
 			visual.localPosition = Vector3.back * (L * 0.5f);
 			bool useMarine = marinePack != null && marinePack.groups.ContainsKey(id);
-			Pack activePack = useMarine ? marinePack : wp;
+			bool useExp = !useMarine && expPack != null && expPack.groups.ContainsKey(id);
+			Pack activePack = useMarine ? marinePack : (useExp ? expPack : wp);
 			Transform[] a = activePack.Build(id, visual, go.layer);
 
 			FleetRound r = go.AddComponent<FleetRound>();
@@ -279,7 +311,7 @@ public static partial class Weapons
 			r.burn = ((spec.kind == RoundKind.SLBM) ? 20.4f : Mathf.Max(m.GetThrustDuration(), 2.4f));
 
 			List<Pack.Node> nodes = activePack.groups[id].nodes;
-			r.foils = a.Where((Transform t) => t.name.StartsWith("Wing") || t.name.StartsWith("Delta") || t.name.StartsWith("Grid") || t.name.StartsWith("Tail") || t.name.StartsWith("Stab")).ToArray();
+			r.foils = a.Where((Transform t) => t.name.StartsWith("Wing") || t.name.StartsWith("Delta") || t.name.StartsWith("Grid") || t.name.StartsWith("Tail") || t.name.StartsWith("Stab") || t.name.StartsWith("Fin") || t.name.StartsWith("Plane")).ToArray();
 			r.fold = r.foils.Select((Transform t) => t.localRotation).ToArray();
 			r.deployed = r.foils.Select(delegate(Transform t)
 			{
@@ -291,20 +323,34 @@ public static partial class Weapons
 				}
 				return t.localRotation;
 			}).ToArray();
-			r.rotors = a.Where((Transform t) => t.name.StartsWith("Rotor")).ToArray();
+			r.foldPos = r.foils.Select((Transform t) => t.localPosition).ToArray();
+			r.deployedPos = r.foils.Select(delegate(Transform t)
+			{
+				var pr = nodes[Array.IndexOf(a, t)].props;
+				if (pr != null && pr.TryGetValue("op", out string op))
+				{
+					float[] p = op.Split(',').Select((string x) => float.Parse(x, CultureInfo.InvariantCulture)).ToArray();
+					if (p.Length == 3)
+					{
+						return t.localPosition + new Vector3(p[0], p[1], p[2]);
+					}
+				}
+				return t.localPosition;
+			}).ToArray();
+			r.rotors = a.Where((Transform t) => t.name.StartsWith("Rotor") || t.name.StartsWith("Screw_")).ToArray();
 
 			// Stage ordering tailored to each weapon's real architecture:
 			// - MarineMissile handles its own WaterCap / Stage / Fairing / MIRV warhead separation!
-			// - Kalibr_NK: Booster -> Airframe (detaches at 15 km sprint, leaving Forebody Mach 2.9 dart!)
-			// - 91RE1 / ASROC: Booster -> Adapter -> Fairing_Bottom -> Fairing_Top (leaving Inner_body homing torpedo!)
-			// - Other cruise/AShM/Zircon/Oniks: Booster
+			// - Expansion SLBMs: Stage_A -> Interstage -> Stage_B (leaving Forebody!)
+			// - Kalibr_NK / Calibr_PL: Booster / Aft -> Airframe
+			// - 91RE1 / ASROC / Sea_Lance / Zapad: Booster / Aft -> Adapter -> Fairing_Bottom -> Fairing_Top
 			r.stages = useMarine
 				? new Transform[0]
-				: a.Where((Transform t) => t.name.StartsWith("Stage_") || t.name == "Booster" || t.name.StartsWith("Fairing_") || t.name == "Adapter" || (id == "Kalibr_NK" && t.name == "Airframe")).OrderBy(delegate(Transform t)
+				: a.Where((Transform t) => t.name.StartsWith("Stage_") || t.name == "Interstage" || t.name == "Booster" || t.name.StartsWith("Fairing_") || t.name == "Adapter" || (spec.kind == RoundKind.SprintingCruise && t.name == "Airframe") || ((spec.kind == RoundKind.RocketTorpedo || id == "Calibr_PL") && t.name == "Aft")).OrderBy(delegate(Transform t)
 				{
-					if (t.name == "Booster") return "0";
-					if (t.name == "Adapter") return "1";
-					if (t.name == "Airframe") return "2";
+					if (t.name == "Stage_A" || t.name == "Booster") return "0";
+					if (t.name == "Interstage" || t.name == "Adapter") return "1";
+					if (t.name == "Stage_B" || t.name == "Airframe" || t.name == "Aft") return "2";
 					if (t.name.StartsWith("Fairing_")) return "3_" + t.name;
 					return t.name;
 				}).ToArray();
@@ -315,13 +361,13 @@ public static partial class Weapons
 				Torpedo torp = go.AddComponent<Torpedo>();
 				torp.speed = spec.cruiseSpeed;
 				torp.sprintSpeed = spec.sprintSpeed;
-				torp.sprintRange = ((id == "Spearfish") ? 4500f : 3500f);
+				torp.sprintRange = ((id == "Spearfish") ? 4500f : ((id == "Captor_SL") ? 3500f : 3500f));
 				torp.range = spec.maxRange;
 				torp.tail = L * 0.5f;
 				torp.runDepth = spec.seaAlt;
 				torp.turnRateMul = ((spec.turnMul > 0f) ? spec.turnMul : 1f);
 				torp.isNuclear = spec.nuclear;
-				torp.isSupercavitating = id == "Shkval";
+				torp.isSupercavitating = (id == "Shkval" || id == "Shkval_2");
 				if (!spec.nuclear)
 				{
 					R.Set(m, "blastYield", spec.yield * Mathf.Clamp(Plugin.TorpedoPower.Value, 0.1f, 10f));
@@ -472,6 +518,7 @@ public sealed class FleetRound : MonoBehaviour
 	private bool sprinting;
 
 	private bool splashedTorp;
+	public bool SplashedTorp => splashedTorp;
 
 	private bool ejectSoundPlayed;
 
@@ -514,6 +561,10 @@ public sealed class FleetRound : MonoBehaviour
 	public Quaternion[] fold = Array.Empty<Quaternion>();
 
 	public Quaternion[] deployed = Array.Empty<Quaternion>();
+
+	public Vector3[] foldPos = Array.Empty<Vector3>();
+
+	public Vector3[] deployedPos = Array.Empty<Vector3>();
 
 	public float[] ends = Array.Empty<float>();
 
@@ -588,6 +639,7 @@ public sealed class FleetRound : MonoBehaviour
 			if (foils[i])
 			{
 				foils[i].localRotation = fold[i];
+				if (i < foldPos.Length) foils[i].localPosition = foldPos[i];
 			}
 		}
 		Shift((0f - length) * 0.5f);
@@ -951,7 +1003,7 @@ public sealed class FleetRound : MonoBehaviour
 				for (int i = 0; i < targetCols.Count; i++)
 				{
 					Collider c = targetCols[i];
-					if (c != null && c.enabled && !c.isTrigger)
+					if (c != null && c.enabled && !c.isTrigger && c.sharedMaterial != GameAssets.i.WaterMaterial)
 					{
 						Vector3 cp = c.ClosestPoint(nextPos);
 						float d = Vector3.Distance(cp, nextPos);
@@ -961,7 +1013,9 @@ public sealed class FleetRound : MonoBehaviour
 						}
 					}
 				}
-				float fuseR = (isNuclear ? 22f : ((curSpeed > 1200f) ? 12f : ((curSpeed > 600f) ? 9f : 6f)));
+				// Tight direct-impact fuse so surface missiles strike radar targets directly instead of exploding mid-air!
+				bool receding = Vector3.Dot(tgt.transform.position - nextPos, body.linearVelocity) < 0f;
+				float fuseR = isNuclear ? 22f : (receding ? 5.5f : ((curSpeed > 1200f) ? 4.0f : 2.2f));
 				if (minD <= fuseR)
 				{
 					transform.position = nextPos;
@@ -979,6 +1033,8 @@ public sealed class FleetRound : MonoBehaviour
 	{
 		if (kind == RoundKind.TorpedoOnly)
 		{
+			age += Time.fixedDeltaTime;
+			AnimateFoils();
 			return false;
 		}
 		if (splashedTorp)
@@ -1014,9 +1070,9 @@ public sealed class FleetRound : MonoBehaviour
 				ComputeInitialBearing(m);
 			}
 			float seaY = Datum.LocalSeaY;
-			if (tube && kind == RoundKind.RocketTorpedo)
+			if (tube && (kind == RoundKind.RocketTorpedo || kind == RoundKind.SprintingCruise || kind == RoundKind.SubsonicCruise))
 			{
-				// 91RE1: Exits horizontal torpedo tube, then pitches up 58 deg underwater to breach sea surface!
+				// Tube-launched missiles (91RE1, Sea Lance, Zapad, Calibr-PL): exit horizontal tube then pitch up to breach!
 				if (!ejectSoundPlayed)
 				{
 					ejectSoundPlayed = true;
@@ -1197,6 +1253,8 @@ public sealed class FleetRound : MonoBehaviour
 				if (foils[i])
 				{
 					foils[i].localRotation = Quaternion.Slerp(fold[i], deployed[i], u);
+					if (i < foldPos.Length && i < deployedPos.Length)
+						foils[i].localPosition = Vector3.Lerp(foldPos[i], deployedPos[i], u);
 				}
 			}
 		}
@@ -1532,7 +1590,7 @@ public sealed class FleetRound : MonoBehaviour
 		{
 			// Terminal strike: Tomahawk/Kalibr pop-up bunt dive on land targets; direct low sea-skim Pro-Nav on warships
 			curSpeed = Mathf.MoveTowards(curSpeed, targetSpd, accel * dt);
-			Vector3 terminalAim = isNaval ? toLead : (toLead + Vector3.up * 3.5f);
+			Vector3 terminalAim = isNaval ? toLead : (toLead + Vector3.up * 0.5f);
 			if (!sprinting && !isNaval && leadFlatDist > 620f && leadFlatDist < 1600f)
 			{
 				terminalAim += Vector3.up * 85f;
@@ -1658,8 +1716,9 @@ public sealed class FleetRound : MonoBehaviour
 		// Check water splashdown after boost!
 		if (flightAge > 2.4f && body.position.y + body.linearVelocity.y * dt <= seaY + 0.6f)
 		{
-			float groundY = SampleTerrainHeight(body.position);
-			if (groundY <= seaY - 2f)
+			float bedY = WaterNav.SampleSeabedY(body.position);
+			bool overWater = float.IsNegativeInfinity(bedY) || bedY < seaY - 1.5f;
+			if (overWater)
 			{
 				// Release any remaining fairings and drop Inner_body homing torpedo into the sea!
 				while (released < stages.Length)

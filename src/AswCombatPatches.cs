@@ -78,11 +78,32 @@ public static class AswCombatPatches
 				h.Patch(fuMi, prefix: new HarmonyMethod(typeof(AswCombatPatches), nameof(AswServerFixedUpdatePrefix)));
 				Plugin.Log.LogInfo("patch: ASW ordnance FixedUpdate isolation enabled");
 			}
+			MethodInfo dcMi = AccessTools.Method(typeof(Missile), "DetectCollisions");
+			if (dcMi != null)
+			{
+				h.Patch(dcMi, prefix: new HarmonyMethod(typeof(AswCombatPatches), nameof(AswCollisionBlockPrefix)));
+				Plugin.Log.LogInfo("patch: ASW water/flight collision immunity enabled");
+			}
+			MethodInfo ocMi = AccessTools.Method(typeof(Missile), "OnCollisionEnter", new[] { typeof(Collision) });
+			if (ocMi != null)
+			{
+				h.Patch(ocMi, prefix: new HarmonyMethod(typeof(AswCombatPatches), nameof(AswCollisionBlockPrefix)));
+			}
 		}
 		catch (Exception ex)
 		{
 			Plugin.Warn("patch ASW FixedUpdate failed: " + ex.Message);
 		}
+	}
+
+	private static bool AswCollisionBlockPrefix(Missile __instance)
+	{
+		if (__instance == null) return true;
+		if (__instance.TryGetComponent<AswRound>(out var ar) && !ar.Splashed) return false;
+		if (__instance.GetComponent<AswDepthBomb>() != null) return false;
+		if (__instance.GetComponent<AswSonobuoy>() != null) return false;
+		if (__instance.TryGetComponent<FleetRound>(out var fr) && fr.kind == RoundKind.RocketTorpedo && !fr.SplashedTorp) return false;
+		return true;
 	}
 
 	private static bool AswServerFixedUpdatePrefix(Missile __instance)

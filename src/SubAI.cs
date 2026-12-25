@@ -62,7 +62,7 @@ public class FactionSubDirector : MonoBehaviour
 		}
 		nextCheck = Time.time + 5f;
 
-		if (Builder.Definitions.Count == 0)
+		if (Builder.Definitions.Count == 0 || !Plugin.AISubmarinesEnabled.Value || Plugin.AISubmarinesPerFaction.Value <= 0)
 		{
 			return;
 		}
@@ -267,9 +267,13 @@ public class FactionSubDirector : MonoBehaviour
 			: "";
 
 		bool isPala = fName.Contains("PALA") || fName.Contains("PRIMEVA") || (string.IsNullOrEmpty(fName) && factionIndex == 0);
-		string[] keys = isPala
-			? new[] { "LVT_Borei", "LVT_Leviathan" }
+		int desiredCount = Mathf.Clamp(Plugin.AISubmarinesPerFaction.Value, 0, 6);
+		if (desiredCount <= 0) return;
+		string[] pool = isPala
+			? new[] { "LVT_Borei", "LVT_Leviathan", "LVT_Belgorod" }
 			: new[] { "LVT_Ohio", "LVT_Columbia" };
+		string[] keys = new string[desiredCount];
+		for (int k = 0; k < desiredCount; k++) keys[k] = pool[k % pool.Length];
 
 		var usedBaseIndices = new HashSet<int>();
 		var chosenPositions = new List<Vector3>();
@@ -385,8 +389,8 @@ public class FactionSubDirector : MonoBehaviour
 
 	private static readonly string[] BannedAiWeapons =
 	{
-		"Bulava", "Sineva", "Trident_D5", "Trident_LE", "M51", "Sturgeon",
-		"Orion_U", "Ladoga_U", "Poseidon", "Zircon"
+		"Bulava", "Bulava_U", "Sineva", "Trident_D5", "Trident_LE", "Trident_III", "Bark", "M51", "Sturgeon",
+		"Orion_U", "Orion_S", "Ladoga_U", "Ladoga_S", "Poseidon", "Burevestnik", "Zircon", "Zircon_M"
 	};
 
 	private static Loadout BuildConventionalLoadout(AircraftDefinition def)
@@ -398,6 +402,12 @@ public class FactionSubDirector : MonoBehaviour
 			if (ac == null || ac.weaponManager == null || ac.weaponManager.hardpointSets == null)
 			{
 				return loadout;
+			}
+			string mode = Plugin.AISubmarineLoadout != null ? Plugin.AISubmarineLoadout.Value : "Standard";
+			if (mode == "Random")
+			{
+				string[] modes = { "Standard", "CruiseHeavy", "AntiShip", "TorpedoOnly", "BallisticConventional" };
+				mode = modes[Random.Range(0, modes.Length)];
 			}
 			var hps = ac.weaponManager.hardpointSets;
 			int vlsIdx = 0;
@@ -417,19 +427,40 @@ public class FactionSubDirector : MonoBehaviour
 
 				if (isTube)
 				{
-					string[] pref = (tubeIdx == 0)
-						? new[] { "Fizik", "Mk48", "Spearfish", "RE1", "Mk54" }
-						: new[] { "RE1", "Mk54", "Fizik", "Mk48" };
+					string[] pref = mode switch
+					{
+						"AntiShip" => (tubeIdx == 0)
+							? new[] { "Kit", "Calibr_PL", "Fizik_3", "Mk48_8", "Fizik", "Mk48" }
+							: new[] { "Calibr_PL", "Kit", "Shkval_2", "Spearfish", "Fizik_3", "Mk48_8" },
+						"TorpedoOnly" => (tubeIdx == 0)
+							? new[] { "Fizik_3", "Mk48_8", "Kit", "Fizik", "Mk48", "Spearfish" }
+							: new[] { "Shkval_2", "Sea_Lance", "Zapad", "Captor_SL", "RE1", "Mk54" },
+						_ => (tubeIdx == 0)
+							? new[] { "Fizik_3", "Mk48_8", "Fizik", "Mk48", "Spearfish", "RE1", "Mk54" }
+							: new[] { "Calibr_PL", "Sea_Lance", "Zapad", "RE1", "Mk54", "Fizik", "Mk48" }
+					};
 					pick = PickByPreference(opts, pref);
 					tubeIdx++;
 				}
+				else if (mode == "TorpedoOnly")
+				{
+					loadout.mounts.Add(Loadout.Mount.Empty);
+					vlsIdx++;
+					continue;
+				}
 				else
 				{
-					string[] pref = (vlsIdx == 0)
-						? new[] { "Kalibr_NK", "Kalibr", "Tomahawk" }
-						: (vlsIdx == 1)
-							? new[] { "Oniks", "Harpoon", "Kalibr_NK", "Tomahawk" }
-							: new[] { "Tomahawk", "Kalibr_NK", "Kalibr", "Oniks" };
+					string[] pref = mode switch
+					{
+						"CruiseHeavy" => new[] { "Tomahawk_V", "Kalibr", "Tomahawk", "Kalibr_NK", "LRASM_SL" },
+						"AntiShip" => new[] { "LRASM_SL", "Oniks", "Harpoon", "Kalibr_NK", "Tomahawk_V" },
+						"BallisticConventional" => new[] { "Compact", "Kalibr_NK", "Tomahawk_V", "Oniks", "Kalibr" },
+						_ => (vlsIdx == 0)
+							? new[] { "Kalibr_NK", "Kalibr", "Tomahawk_V", "Tomahawk" }
+							: (vlsIdx == 1)
+								? new[] { "LRASM_SL", "Oniks", "Harpoon", "Kalibr_NK", "Tomahawk_V" }
+								: new[] { "Tomahawk_V", "Tomahawk", "Compact", "Kalibr_NK", "Kalibr", "Oniks" }
+					};
 					pick = PickByPreference(opts, pref);
 					vlsIdx++;
 				}

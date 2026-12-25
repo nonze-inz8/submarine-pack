@@ -1,10 +1,37 @@
 > **⚠️ AI Disclaimer:** Generative AI was used to assist with creating the 3D models, textures, sounds, and C# codebase for this mod.
 
-# 🌊 Submarine Pack (v1.0.0)
+# 🌊 Submarine Pack (v2.0.0)
 
 **Author:** NONZE · **Framework:** BepInEx 5.4.x (x64) · **Game:** Nuclear Option
 
-**Submarine Pack** brings full underwater naval warfare to **Nuclear Option** — **5 playable nuclear-powered submarines**, torpedoes, cruise missiles, supersonic anti-ship missiles, cold-launched strategic MIRV missiles, the autonomous **2M39 Poseidon** nuclear torpedo, anti-submarine warfare (ASW) ordnance for aircraft and surface ships, realistic stealth/sonar balance, hull breach & flooding damage, countermeasures, and faction-controlled AI submarines.
+**Submarine Pack** brings full underwater naval warfare to **Nuclear Option** — **5 playable nuclear-powered submarines**, **42 submarine weapons** (including 16 new Fleet Expansion v2 missiles and torpedoes), cold-launched strategic MIRV missiles, the autonomous **2M39 Poseidon** nuclear torpedo, anti-submarine warfare (ASW) ordnance for aircraft and surface ships, passive sonobuoys, realistic stealth/sonar balance, hull breach & flooding damage, countermeasures, and configurable faction AI submarines.
+
+---
+
+## 🆕 What's New in v2.0.0
+
+### New Fleet Expansion v2 Arsenal (+16 Weapons)
+- **Russian / PALA (Borei, Akula, Belgorod):**
+  - VLS: **R-30M Bulava-U**, **R-39UTTH Bark**, **M-Compact MRBM** (conventional), **3M22M Zircon-M** (hypersonic), **9M730 Burevestnik** (nuclear cruise)
+  - Torpedo Tubes: **65-76 Kit (650 mm)**, **UGST Fizik-3**, **VA-111 Shkval-2**, **3M54K Kalibr-PL** (tube-launched sprint cruise missile), **RPK-7 Zapad** (ASW rocket torpedo)
+- **Western / BDF (Ohio Mk II, Columbia):**
+  - VLS: **UGM-133 Trident III**, **M-Compact MRBM** (conventional), **BGM-109 Block V MST**, **AGM-158C LRASM-SL**
+  - Torpedo Tubes: **Mk 48 Mod 8 ADCAP**, **UUM-125 Sea Lance** (ASW rocket torpedo), **Mk 60 Captor-SL**
+- Full wing/fin/plane deployment animations from `Fleet_Expansion_v2.blend` (folding wings on `Tomahawk V`, `Burevestnik`, `LRASM-SL`, folding fins on `Calibr-PL`, `Sea Lance`, `Zapad`, sliding planes on `Shkval-2`).
+
+### New BepInEx AI Submarine Config
+Edit `BepInEx\config\ddsd.leviathan.cfg` under **`[AISubmarines]`**:
+- `Enabled = true` — toggle AI submarine spawning on or off.
+- `PerFaction = 2` (`0–6`) — number of AI submarines spawned per faction per match.
+- `Loadout = Standard` — non-nuclear preset: `Standard`, `CruiseHeavy`, `AntiShip`, `TorpedoOnly`, `BallisticConventional`, `Random`.
+
+### Gameplay & Bug Fixes
+- **HAAWC Mk 54 Glide Torpedo:** fixed sideways orientation (wing saddle now sits on top) and animated folding wings (`Wing_L` / `Wing_R`) during glide descent.
+- **Direct Hits on Radar Targets:** disabled stock proxy-fuse and seeker overrides on `FleetRound` missiles and tightened the impact fuse so surface missiles no longer explode mid-air before hitting radar-emitting targets.
+- **Air-Dropped Torpedoes & Rocket-Torpedoes:** blocked premature water-surface detonation on `AswRound` and `FleetRound` (`RocketTorpedo`), raised ship `VL-ASROC` launch clearance to `+16 m` with minimum climb before booster jettison, and fixed submarine `91RE1` / `Sea Lance` / `Zapad` splashdown detection.
+- **Depth Bombs (`PLAB-250`, `B57 NDB`):** sink cleanly through the water and detonate immediately within `8.5 m` / `10 m` of a submarine hull, or upon hitting the seabed.
+- **Passive Sonobuoy (`AN/SSQ-53F`):** floats for **4 minutes**, detects submarines passively within **5–15 km** depending on noise/speed, and gives **zero sonar warning** to the submarine player.
+- **Rebalanced Economy:** realistic, differentiated prices across all 42 submarine weapons and 7 ASW munitions.
 
 ---
 
@@ -19,33 +46,6 @@ Select any submarine from a coastal airbase hangar — the camera automatically 
 | **SSBN-726 Ohio Mk II** | Heavy missile sub (SSBN) | 170.7 m / 12.8 m | 15 / 25 kts | 24 (3 banks) | 4 (2 banks) |
 | **SSBN-826 Columbia** | Next-gen stealth sub (SSBN) | 170.7 m / 13.1 m | 16 / 25 kts | 16 (2 banks) | 4 (2 banks) |
 | **Project 09852 Belgorod** | Special-purpose torpedo carrier | 184.0 m / 18.2 m | 13 / 31 kts | — | 6 (2 banks) |
-
----
-
-## 🚀 Weapons & Countermeasures
-
-### Torpedoes (fired underwater)
-- **UGST Fizik-2**, **Mk 48 ADCAP**, **53-65K**, **Spearfish**, **DM2A4 Seehecht**, **Mk 54 Mako** — wire/homing torpedoes with smart shoreline and bridge avoidance.
-- **VA-111 Shkval** — high-speed supercavitating rocket torpedo.
-- **91RE1** — rocket-boosted anti-submarine torpedo.
-- **2M39 Poseidon** *(Belgorod)* — autonomous long-range nuclear torpedo with its own camera view, speed/depth control, hold mode, and automatic deep-water route planning around islands.
-
-### Cruise, Anti-Ship & Hypersonic Missiles (surface launch)
-- **3M14 Kalibr**, **3M54 Kalibr-NK**, **BGM-109 Tomahawk**, **UGM-84 Harpoon**
-- **P-800 Oniks** (supersonic anti-ship) & **3M22 Zircon** (hypersonic)
-
-### Strategic MIRV Ballistic Missiles (underwater cold launch up to 55 m or surface)
-- **R-30 Bulava**, **R-29RMU2 Sineva**, **R-39 Sturgeon**, **Trident II D5 / D5LE**, **M51.3**
-- **Orion N** (nuclear) & **Ladoga C** (conventional) — split into multiple independent warheads in mid-flight. Nuclear variants unlock with nuclear escalation.
-
-### Anti-Submarine Warfare (ASW) for Aircraft & Ships
-- **Aircraft ordnance:** **PLAB-250** depth bombs (x1 / x2 / x4), **B57** nuclear depth bomb, **Mk 54 Mako** air-dropped torpedo, **APR-3M Orlan** rocket torpedo, **HAAWC Mk 54** glide torpedo, and **AN/SSQ-53F** sonobuoys.
-- **Surface ships:** upgraded with **RUM-139 VL-ASROC** rocket-launched torpedoes, smarter torpedo gun defense, and water-penetrating cannon rounds.
-
-### Submarine Defenses & Damage
-- **Acoustic Decoys (ADC)** — distract incoming torpedoes away from the hull.
-- **Anti-Torpedo Torpedoes (ATT)** — intercept incoming torpedoes head-on.
-- **Hull Breaches & Flooding** — nearby depth charges and hits leave cracks, rising bubble streams, progressive flooding, list/trim, and speed loss.
 
 ---
 
@@ -66,39 +66,19 @@ Select any submarine from a coastal airbase hangar — the camera automatically 
 
 ## 🤫 Stealth, Sonar & Noise Balance
 
-Submarines are quiet, not invincible:
 - **Radar:** deep submerged submarines (below 12 m) are invisible to normal radars; at periscope depth (2–12 m) they leave a weak contact; on the surface they show full radar signature.
-- **Ship Hull Sonar & Noise:**
-  - Silent crawl (`0–30%` throttle) — detectable within **~1.0 km**
-  - Cruise (`30–70%` throttle) — **~1.0–2.5 km**
-  - Full speed / cavitation (`70–100%` throttle) — **~2.5–5.0 km**
-  - Hull breaches & flooding add **+1.5–2.5 km**
-  - Torpedo launch — heard at **~6.5 km** for 22 s
-  - Missile / SLBM launch — heard at **~16 km** for 40 s + brief firing-point reveal
-- **Sonobuoys (`AN/SSQ-53F`):** detect quiet subs at ~3.5 km and noisy/firing subs up to ~8 km.
-- Your submarine HUD displays live **NOISE %**, current sonar detection range, and a **STEALTH / SONAR DETECTED / SURFACED** badge.
-
----
-
-## 🤖 AI Submarines
-
-- Each match spawns **2 AI submarines per faction once** (no respawns), equipped with conventional cruise missiles, anti-ship missiles, and torpedoes.
-- Faction AI subs spawn at different coastal bases separated from enemy submarines, navigate along the map's sea lanes, patrol underwater, ambush ships within torpedo range (~9.5 km), surface to launch tactical missile salvos (~8–28 km), dive immediately afterward, ignore neutral objects, and evade incoming torpedoes with decoys and anti-torpedo rounds.
-
----
-
-## 📄 Full Documentation
-
-A complete **English PDF manual** covering controls, submarine specifications, full weapons catalog, stealth/sonar mechanics, and AI behavior is included in [`docs/Submarine_pack_v1.0.0_Documentation.pdf`](docs/Submarine_pack_v1.0.0_Documentation.pdf).
+- **Ship Hull Sonar & Noise:** silent crawl (`0–30%`) ~1.0 km, cruise (`30–70%`) ~1.0–2.5 km, cavitation (`70–100%`) ~2.5–5.0 km, torpedo launch ~6.5 km, missile/SLBM launch ~16 km.
+- **Passive Sonobuoys (`AN/SSQ-53F`):** detect quiet subs at ~5 km and loud/fast subs up to **15 km** with no warning to the submarine player.
 
 ---
 
 ## 📥 Installation
 
 1. Install [BepInEx 5.4.x (x64)](https://github.com/BepInEx/BepInEx/releases) into your Nuclear Option folder.
-2. Download `Submarine_pack_v1.0.0.dll` from the [Releases](https://github.com/nonze-inz8/submarine-pack/releases/tag/v1.0.0) page.
-3. Place `Submarine_pack_v1.0.0.dll` into `...\Nuclear Option\BepInEx\plugins\`.
-4. Launch the game.
+2. Remove any older `Submarine_pack_v*.dll` from `...\Nuclear Option\BepInEx\plugins\`.
+3. Download `Submarine_pack_v2.0.0.dll` from the [Releases](https://github.com/nonze-inz8/submarine-pack/releases/tag/v2.0.0) page.
+4. Place `Submarine_pack_v2.0.0.dll` into `...\Nuclear Option\BepInEx\plugins\`.
+5. Launch the game.
 
 ---
 

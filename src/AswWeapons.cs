@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Reflection;
 using Mirage;
@@ -145,13 +146,13 @@ public static class AswWeapons
 
 		// Build 7 ASW weapons from Fleet_ASW.blend (prices in millions: 1.0f = $1M)
 		// Only VL_ASROC is rocket-powered; HAAWC/Mk54/APR3M/PLAB250/B57/SSQ53F clone bombDonor with motors stripped!
-		BuildTorpedoRound(pack, "VL_ASROC", "RUM-139 VL-ASROC", 4.96f, 638f, 0.080f, 28000f, AswKind.ShipAsroc, 23f, 1.6f, 480f, missileDonor, missileDonor.weaponIcon);
-		BuildTorpedoRound(pack, "Mk54_Air", "MK 54 MAKO", 2.72f, 276f, 0.045f, 8000f, AswKind.AirTorpedo, 22.5f, 1.55f, 380f, bombDonor, bombDonor.weaponIcon);
-		BuildTorpedoRound(pack, "APR3M_Orlan", "APR-3M ORLAN", 3.25f, 470f, 0.065f, 10000f, AswKind.AirRocketTorpedo, 34f, 1.45f, 440f, bombDonor, bombDonor.weaponIcon);
-		BuildTorpedoRound(pack, "HAAWC", "HAAWC MK 54", 2.94f, 340f, 0.085f, 28000f, AswKind.GlideTorpedo, 22.5f, 1.55f, 400f, bombDonor, glideDonor.weaponIcon);
-		BuildDepthBomb(pack, "PLAB250", "PLAB-250", 2.12f, 250f, 0.012f, 6000f, 9f, 9.5f, 260f, 650f, 180f, false, bombDonor, null);
-		BuildDepthBomb(pack, "B57", "B57 NDB", 3.0f, 230f, 1.50f, 6000f, 16f, 8.5f, 300f, 45000f, 240f, true, bombDonor, nukeMissile);
-		BuildSonobuoy(pack, "SSQ53F", "AN/SSQ-53F", 0.92f, 18f, 0.005f, 6000f, bombDonor);
+		BuildTorpedoRound(pack, "VL_ASROC", "RUM-139 VL-ASROC", 4.96f, 638f, 0.26f, 28000f, AswKind.ShipAsroc, 23f, 1.6f, 480f, missileDonor, missileDonor.weaponIcon);
+		BuildTorpedoRound(pack, "Mk54_Air", "MK 54 MAKO", 2.72f, 276f, 0.085f, 8000f, AswKind.AirTorpedo, 22.5f, 1.55f, 380f, bombDonor, bombDonor.weaponIcon);
+		BuildTorpedoRound(pack, "APR3M_Orlan", "APR-3M ORLAN", 3.25f, 470f, 0.135f, 10000f, AswKind.AirRocketTorpedo, 34f, 1.45f, 440f, bombDonor, bombDonor.weaponIcon);
+		BuildTorpedoRound(pack, "HAAWC", "HAAWC MK 54", 2.94f, 340f, 0.165f, 28000f, AswKind.GlideTorpedo, 22.5f, 1.55f, 400f, bombDonor, glideDonor.weaponIcon);
+		BuildDepthBomb(pack, "PLAB250", "PLAB-250", 2.12f, 250f, 0.015f, 6000f, 8.5f, 9.5f, 1200f, 650f, 180f, false, bombDonor, null);
+		BuildDepthBomb(pack, "B57", "B57 NDB", 3.0f, 230f, 2.80f, 6000f, 10f, 8.5f, 1200f, 45000f, 240f, true, bombDonor, nukeMissile);
+		BuildSonobuoy(pack, "SSQ53F", "AN/SSQ-53F", 0.92f, 18f, 0.004f, 6000f, bombDonor);
 
 		if (Infos.TryGetValue("VL_ASROC", out var vlInfo))
 		{
@@ -297,11 +298,17 @@ public static class AswWeapons
 		ConfigureAswInfo(w, label, cost, mass, maxRange, kind != AswKind.ShipAsroc, false, icon);
 		StripRocketMotors(go);
 		R.Set(m, "blastYield", yield * Mathf.Clamp(Plugin.TorpedoPower.Value, 0.1f, 10f));
-		R.Set(m, "impactFuse", true);
+		R.Set(m, "impactFuse", false);
+		try { object pf = R.Get<object>(m, "proxyFuse"); if (pf != null) R.Set(pf, "enabled", false); } catch { }
 
 		Transform visual = new GameObject("LV_Model").transform;
 		visual.SetParent(go.transform, false);
 		visual.localPosition = Vector3.back * (len * 0.5f);
+		if (id == "HAAWC")
+		{
+			// Wing saddle in Fleet_ASW.blend sits on Blender +X (Unity -X); roll -90 deg so wings sit on TOP!
+			visual.localRotation = Quaternion.Euler(0f, 0f, -90f);
+		}
 		Transform[] nodes = pack.Build(id, visual, go.layer);
 
 		Torpedo torp = go.AddComponent<Torpedo>();
@@ -317,6 +324,30 @@ public static class AswWeapons
 		round.kind = kind;
 		round.torpedo = torp;
 		round.parts = nodes;
+		if (kind == AswKind.GlideTorpedo && pack.groups.TryGetValue(id, out var grp))
+		{
+			var wf = new List<Transform>();
+			var wFold = new List<Quaternion>();
+			var wDep = new List<Quaternion>();
+			for (int ni = 0; ni < nodes.Length && ni < grp.nodes.Count; ni++)
+			{
+				Transform t = nodes[ni];
+				if (!t || !t.name.StartsWith("Wing_", StringComparison.OrdinalIgnoreCase)) continue;
+				wf.Add(t);
+				wFold.Add(t.localRotation);
+				Quaternion dep = t.localRotation;
+				var pr = grp.nodes[ni].props;
+				if (pr != null && pr.TryGetValue("oq", out string oq))
+				{
+					float[] q = oq.Split(',').Select(x => float.Parse(x, CultureInfo.InvariantCulture)).ToArray();
+					if (q.Length == 4) dep = t.localRotation * new Quaternion(q[0], q[1], q[2], q[3]);
+				}
+				wDep.Add(dep);
+			}
+			round.wingFoils = wf.ToArray();
+			round.wingFold = wFold.ToArray();
+			round.wingDeployed = wDep.ToArray();
+		}
 
 		RegisterPrefab(go, w, id, label, len);
 		Infos[id] = w;
@@ -335,7 +366,8 @@ public static class AswWeapons
 		StripRocketMotors(go);
 		R.Set(m, "blastYield", yield);
 		R.Set(m, "pierceDamage", pierce);
-		R.Set(m, "impactFuse", true);
+		R.Set(m, "impactFuse", false);
+		try { object pf = R.Get<object>(m, "proxyFuse"); if (pf != null) R.Set(pf, "enabled", false); } catch { }
 		if (isNuclear && nukeDonor != null)
 		{
 			try
@@ -474,6 +506,7 @@ public static class AswWeapons
 				Transform vis = new GameObject("LV_MountVis").transform;
 				vis.SetParent(round.transform, false);
 				vis.localPosition = Vector3.zero;
+				if (infoId == "HAAWC") vis.localRotation = Quaternion.Euler(0f, 0f, -90f);
 				Transform[] built = aswPack.Build(infoId, vis, round.layer);
 				bool hasBodyBounds = false;
 				Bounds bodyBounds = default;
@@ -757,9 +790,10 @@ public class ShipAswController : MonoBehaviour
 
 		if (bestTarget != null)
 		{
-			Vector3 launchPos = myPos + Vector3.up * 6f;
+			// Launch well clear of ship superstructure, masts, and antennas
+			Vector3 launchPos = myPos + Vector3.up * 16f;
 			Rigidbody srb = ship.GetComponent<Rigidbody>();
-			Vector3 initVel = (srb ? srb.linearVelocity : Vector3.zero) + Vector3.up * 22f;
+			Vector3 initVel = (srb ? srb.linearVelocity : Vector3.zero) + Vector3.up * 26f;
 			Quaternion launchRot = Quaternion.LookRotation(Vector3.up, ship.transform.forward);
 			try
 			{
@@ -788,6 +822,9 @@ public class AswRound : MonoBehaviour
 	public AswKind kind;
 	public Torpedo torpedo;
 	public Transform[] parts;
+	public Transform[] wingFoils = Array.Empty<Transform>();
+	public Quaternion[] wingFold = Array.Empty<Quaternion>();
+	public Quaternion[] wingDeployed = Array.Empty<Quaternion>();
 	public Unit assignedTarget;
 	public GlobalPosition fallbackTargetGPos;
 	public bool hasFallbackTarget;
@@ -795,6 +832,7 @@ public class AswRound : MonoBehaviour
 	private Rigidbody rb;
 	private Missile ms;
 	private bool splashed;
+	public bool Splashed => splashed;
 	private bool chuteDeployed;
 	private bool wingsOpen;
 	private bool jettisoned;
@@ -814,9 +852,14 @@ public class AswRound : MonoBehaviour
 	{
 		rb = GetComponent<Rigidbody>();
 		ms = GetComponent<Missile>();
+		if (ms) { ms.SetTangible(false); R.Set(ms, "impactFuse", false); }
 		if (torpedo) torpedo.enabled = false;
 		// Hide parachutes initially — they only deploy on descent!
 		SetPartsMatching(false, "Canopy", "Recovery");
+		for (int i = 0; i < wingFoils.Length; i++)
+		{
+			if (wingFoils[i] && i < wingFold.Length) wingFoils[i].localRotation = wingFold[i];
+		}
 	}
 
 	private Unit GetTarget()
@@ -888,7 +931,7 @@ public class AswRound : MonoBehaviour
 				Vector3 flat = goalPos - pos;
 				flat.y = 0f;
 				float flatDist = flat.magnitude;
-				if ((!hasGoal && age > 3.5f) || flatDist < 480f)
+				if (age >= 1.35f && alt >= 65f && ((!hasGoal && age > 3.5f) || flatDist < 480f))
 				{
 					jettisoned = true;
 					HidePartsMatching("Booster", "Shell_");
@@ -925,9 +968,15 @@ public class AswRound : MonoBehaviour
 		}
 		else if (kind == AswKind.GlideTorpedo)
 		{
-			if (!wingsOpen && age > 0.35f)
+			if (age > 0.35f && !jettisoned)
 			{
 				wingsOpen = true;
+				float u = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.35f, 1.15f, age));
+				for (int i = 0; i < wingFoils.Length; i++)
+				{
+					if (wingFoils[i] && i < wingFold.Length && i < wingDeployed.Length)
+						wingFoils[i].localRotation = Quaternion.Slerp(wingFold[i], wingDeployed[i], u);
+				}
 			}
 			Vector3 pos = rb.position;
 			float alt = pos.y - seaY;
@@ -1010,12 +1059,14 @@ public class AswDepthBomb : MonoBehaviour
 	private Rigidbody rb;
 	private Missile ms;
 	private bool underwater;
+	private float underwaterTime;
 	private bool detonated;
 
 	private void Start()
 	{
 		rb = GetComponent<Rigidbody>();
 		ms = GetComponent<Missile>();
+		if (ms) { ms.SetTangible(false); R.Set(ms, "impactFuse", false); }
 		// LV-22: Hide mounted rack hardware when falling in flight!
 		foreach (Transform t in GetComponentsInChildren<Transform>(true))
 		{
@@ -1045,6 +1096,8 @@ public class AswDepthBomb : MonoBehaviour
 			if (rb.position.y <= seaY)
 			{
 				underwater = true;
+				underwaterTime = 0f;
+				rb.isKinematic = false;
 				LaunchMix.PlayClips("db_splash", rb.position, Datum.origin, 0.75f, 0.9f, 30f, 1400f, 2.0f, "SeaSpray");
 				foreach (ParticleSystem ps in GetComponentsInChildren<ParticleSystem>(true))
 				{
@@ -1054,7 +1107,10 @@ public class AswDepthBomb : MonoBehaviour
 			return;
 		}
 
+		underwaterTime += dt;
+
 		// Sinking physics
+		rb.isKinematic = false;
 		Vector3 v = rb.linearVelocity;
 		v.x *= Mathf.Exp(-3.0f * dt);
 		v.z *= Mathf.Exp(-3.0f * dt);
@@ -1065,7 +1121,7 @@ public class AswDepthBomb : MonoBehaviour
 		Vector3 pos = rb.position;
 		float depth = seaY - pos.y;
 
-		// Proximity check against all submarines & torpedoes
+		// Detonate immediately if within 5-10 m of a submarine hull, or on seabed!
 		bool trigger = depth >= maxDepth;
 		if (!trigger)
 		{
@@ -1073,15 +1129,18 @@ public class AswDepthBomb : MonoBehaviour
 			{
 				SubDamage sd = SubDamage.All[i];
 				if (!sd) continue;
-				float d = Vector3.Distance(pos, sd.transform.position);
-				if (d <= proximityRadius + 10f)
+				float minD = Vector3.Distance(pos, sd.transform.position);
+				var cols = sd.GetComponentsInChildren<Collider>(false);
+				for (int c = 0; c < cols.Length; c++)
 				{
-					trigger = true;
-					break;
+					Collider col = cols[c];
+					if (col != null && col.enabled && !col.isTrigger)
+					{
+						float cd = Vector3.Distance(col.ClosestPoint(pos), pos);
+						if (cd < minD) minD = cd;
+					}
 				}
-				Vector3 flat = sd.transform.position - pos;
-				flat.y = 0f;
-				if (flat.magnitude <= 18f && pos.y <= sd.transform.position.y + 3f)
+				if (minD <= proximityRadius)
 				{
 					trigger = true;
 					break;
@@ -1089,10 +1148,18 @@ public class AswDepthBomb : MonoBehaviour
 			}
 		}
 
-		// Seabed check
-		if (!trigger && Physics.Raycast(pos, Vector3.down, 2.5f, PhysicsLayers.StaticsMask, QueryTriggerInteraction.Ignore))
+		// Seabed check: detonate upon reaching the ocean floor
+		if (!trigger)
 		{
-			trigger = true;
+			float bedY = WaterNav.SampleSeabedY(pos);
+			if (!float.IsNegativeInfinity(bedY) && pos.y <= bedY + 1.5f)
+			{
+				trigger = true;
+			}
+			else if (Physics.Raycast(pos, Vector3.down, 2.5f, PhysicsLayers.StaticsMask, QueryTriggerInteraction.Ignore))
+			{
+				trigger = true;
+			}
 		}
 
 		if (trigger)
@@ -1148,7 +1215,7 @@ public class AswSonobuoy : MonoBehaviour
 		}
 		float dt = Time.fixedDeltaTime;
 		age += dt;
-		if (age > 180f)
+		if (age > 240f)
 		{
 			Destroy(gameObject);
 			return;
@@ -1180,16 +1247,16 @@ public class AswSonobuoy : MonoBehaviour
 				if (!sd) continue;
 				SubController sc = sd.GetComponent<SubController>();
 				if (!sc || !sc.aircraft || sc.aircraft.NetworkHQ == owner.NetworkHQ) continue;
-				float buoyRange = 8000f;
+				float buoyRange = 15000f;
 				SubAcoustics sa = sc.acoustics;
 				if (sa != null)
 				{
-					buoyRange = Mathf.Lerp(3500f, 8000f, Mathf.Clamp01(sa.NoisePercent / 100f));
+					// Passive acoustic detection: 5 km for quiet subs, up to 15 km for loud/fast subs — NO warning to sub player!
+					buoyRange = Mathf.Lerp(5000f, 15000f, Mathf.Clamp01(sa.NoisePercent / 100f));
 				}
 				if (Vector3.Distance(transform.position, sc.transform.position) <= buoyRange)
 				{
 					ReportContact(owner.NetworkHQ, sc.aircraft);
-					sa?.MarkDetected("BUOY", 10f);
 				}
 			}
 		}

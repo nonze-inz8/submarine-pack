@@ -17,12 +17,12 @@ using Object = UnityEngine.Object;
 
 namespace Akula941;
 
-[BepInPlugin("ddsd.leviathan", "Submarine Pack", "1.0.0")]
+[BepInPlugin("ddsd.leviathan", "Submarine Pack", "2.0.0")]
 public class Plugin : BaseUnityPlugin
 {
 	public const string GUID = "ddsd.leviathan";
 
-	public const string VERSION = "1.0.0";
+	public const string VERSION = "2.0.0";
 
 	public static ManualLogSource Log;
 
@@ -57,6 +57,12 @@ public class Plugin : BaseUnityPlugin
 	public static ConfigEntry<float> TorpedoPower;
 
 	public static ConfigEntry<bool> NaturalFlight;
+
+	public static ConfigEntry<bool> AISubmarinesEnabled;
+
+	public static ConfigEntry<int> AISubmarinesPerFaction;
+
+	public static ConfigEntry<string> AISubmarineLoadout;
 
 	private static readonly HashSet<string> warned = new HashSet<string>();
 
@@ -151,6 +157,9 @@ public class Plugin : BaseUnityPlugin
 		DepthRate = this.Config.Bind<float>("Controls", "DepthRate", 6f, "Ordered depth change speed, m/s.");
 		TorpedoPower = this.Config.Bind<float>("Weapons", "TorpedoPower", 1f, "Torpedo warhead multiplier (1 = 2-3 hits sink a corvette, a lucky hit can do it alone). Needs a game restart.");
 		SpeedScale = this.Config.Bind<float>("Controls", "SpeedScale", 1f, "Top speed multiplier (1 = class profile).");
+		AISubmarinesEnabled = this.Config.Bind<bool>("AISubmarines", "Enabled", true, "Spawn AI-controlled submarines for each faction once per match.");
+		AISubmarinesPerFaction = this.Config.Bind<int>("AISubmarines", "PerFaction", 2, new ConfigDescription("How many AI submarines to spawn per faction per match (0-6).", new AcceptableValueRange<int>(0, 6)));
+		AISubmarineLoadout = this.Config.Bind<string>("AISubmarines", "Loadout", "Standard", new ConfigDescription("Weapon preset for AI submarines (non-nuclear only).", new AcceptableValueList<string>("Standard", "CruiseHeavy", "AntiShip", "TorpedoOnly", "BallisticConventional", "Random")));
 		Harmony h = new Harmony("ddsd.leviathan");
  Try(()=>h.Patch(AccessTools.Method(typeof(CameraStateManager),"CheckOriginShift"),prefix:new HarmonyMethod(typeof(TubeLink),"CameraTick")),"tube camera");
   Try(()=>h.Patch(AccessTools.Method(typeof(PilotPlayerState),"PlayerThrottleAxis1Controls"),prefix:new HarmonyMethod(typeof(TubeLink),"HoldThrottle")),"hold throttle");
